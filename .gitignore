@@ -1,0 +1,5 @@
+# index.html 由 GitHub Actions 构建部署，不入库；本地单文件版同理
+index.html
+_site/
+__pycache__/
+.DS_Store
