@@ -3,7 +3,7 @@
 独立于单个项目的动画专业术语积累库。条目为 Markdown 解释加自制示例片段，供创作讨论时统一用词。操作规范见 skill `animation-glossary`（`~/workspace/custom-skills/animation-glossary/SKILL.md`）。
 
 
-在线浏览（GitHub Pages，公开仓库）：推送 `main` 后由 GitHub Actions 运行 `scripts/build_index.py . --hosted --out-dir _site` 构建并部署，媒体用相对路径。本地预览可运行 `python3 scripts/build_index.py .` 生成单文件版 `index.html`（媒体 base64 内嵌、双击可开）。`index.html` 与 `_site/` 为构建产物，不入库，勿手工编辑。
+在线浏览（GitHub Pages，公开仓库）：当前因账号 billing 锁定、GitHub Actions 无法启动，部署方式为本地运行 `scripts/build_index.py . --hosted --out-dir _site` 构建（媒体用相对路径），将 `_site` 内容（含 `.nojekyll`）推送到 `gh-pages` 分支；workflow 文件保留，billing 恢复后可切回 Actions 自动部署。本地预览可运行 `python3 scripts/build_index.py .` 生成单文件版 `index.html`（媒体 base64 内嵌、双击可开）。`index.html` 与 `_site/` 为构建产物，不入库，勿手工编辑。
 
 ## 索引
 
@@ -36,23 +36,26 @@
 
 ### 03-运镜
 
-（暂无条目）
+- [景别](03-运镜/shot-scale.md)：全景到特写的取景档位，决定先看环境还是表情。
+- [跟拍横移](03-运镜/tracking-pan.md)：镜头与主体同速横移，人物稳定、背景流过。
 
 ### 04-表演
 
-（暂无条目）
+- [关键姿势](04-表演/key-pose.md)：定格一眼可读的情绪极值姿势。
+- [预备动作](04-表演/anticipation.md)：主动作前反向蓄力，反应时序也是它。
 
 ### 05-构图
 
-（暂无条目）
+- [空间层级](05-构图/spatial-layering.md)：前景/中景/背景的层叠与遮挡关系。
 
 ### 06-声音
 
-（暂无条目）
+- [静音留白](06-声音/silence-gap.md)：关键音效前后真静音，落差让语义成立（MP4 带真实音轨）。
 
 ### 07-流程
 
-（暂无条目）
+- [分镜](07-流程/storyboard.md)：一格一镜头先定顺序、景别与意图，再制作。
+- [角色设定表](07-流程/character-sheet.md)：三视图加表情行，定死身份锚点。
 
 ## 积累规则
 

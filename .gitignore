@@ -1,4 +1,4 @@
-# index.html 由 GitHub Actions 构建部署，不入库；本地单文件版同理
+# index.html 与 _site/ 为构建产物（本地构建推 gh-pages），不入库
 index.html
 _site/
 __pycache__/
