@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>动画知识术语库</title>
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#243028;--muted:#6b7a6f;--accent:#1f5c46;--line:#e3ded2}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;background:var(--bg);padding:16px 20px 10px;border-bottom:1px solid var(--line);z-index:5}
+header h1{margin:0 0 10px;font-size:22px}
+#q{width:100%;max-width:560px;padding:10px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.layout{display:flex;gap:20px;max-width:1100px;margin:0 auto;padding:18px 20px 40px}
+nav{flex:0 0 150px;position:sticky;top:120px;align-self:start}
+nav button{display:block;width:100%;text-align:left;padding:8px 12px;margin-bottom:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;font-size:15px}
+nav button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+nav .n{float:right;opacity:.65;font-size:13px}
+main{flex:1;min-width:0}
+.group h2{font-size:18px;margin:22px 0 10px;color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:12px}
+.card-head{cursor:pointer}
+.card-head h3{margin:0;font-size:18px;display:inline}
+.en{color:var(--muted);font-size:14px;margin-left:8px}
+.badge{float:right;font-size:12px;color:var(--accent);border:1px solid var(--accent);border-radius:20px;padding:2px 10px}
+.summary{color:#3d4a40;margin:8px 0 0;line-height:1.6}
+.kw{margin-top:8px}.kw span{display:inline-block;background:#eef3ee;border-radius:6px;padding:1px 8px;margin:0 6px 4px 0;font-size:12px;color:var(--muted)}
+.detail{display:none;border-top:1px dashed var(--line);margin-top:12px;padding-top:6px;line-height:1.75}
+.card.open .detail{display:block}
+.detail img,.detail video{max-width:100%;border-radius:8px;display:block;margin:10px 0}
+.detail code{background:#eef3ee;padding:1px 6px;border-radius:5px;font-size:90%}
+.detail a{color:var(--accent)}
+.srcfile{color:var(--muted);font-size:13px}
+.empty{color:var(--muted);padding:24px 4px}
+@media(max-width:700px){.layout{flex-direction:column}nav{position:static;display:flex;flex-wrap:wrap;gap:6px}nav button{width:auto}}
+</style>
+</head>
+<body>
+<header><h1>动画知识术语库</h1><input id="q" type="search" placeholder="搜索中文名 / 英文名 / 关键词…"></header>
+<div class="layout"><nav id="nav"></nav><main id="main"></main></div>
+<script>
+const DATA = {"groups": [{"dir": "01-风格", "name": "风格", "count": 2}, {"dir": "02-转场", "name": "转场", "count": 0}, {"dir": "03-运镜", "name": "运镜", "count": 0}, {"dir": "04-表演", "name": "表演", "count": 0}, {"dir": "05-构图", "name": "构图", "count": 0}, {"dir": "06-声音", "name": "声音", "count": 0}, {"dir": "07-流程", "name": "流程", "count": 0}], "entries": [{"slug": "full-animation", "cat": "01-风格", "catName": "风格", "zh": "全动画", "en": "Full Animation", "status": "正式", "keywords": ["流畅", "中间帧", "帧密度", "迪士尼", "full"], "summary": "每秒绘制 12–24 张新画面、动作连续完整的动画方式。", "html": "<h3>名词解释</h3>\n<p>全动画是每秒绘制 12–24 张新画面、动作连续且中间过程完整的动画方式，惯性、缓冲与跟随动作齐全。</p>\n<h3>特点</h3>\n<ul>\n<li>帧率高，12–24fps 新画面，动作连贯无跳变。</li>\n<li>中间帧完整，起止、加速、缓冲过程都交代清楚。</li>\n<li>成本高，逐张绘制，迪士尼经典长片为代表。</li>\n<li>流畅度来自帧密度，与画风写实程度无关。</li>\n</ul>\n<h3>示例</h3>\n<p><img src=\"01-风格/examples/full-animation.gif\" alt=\"全动画示例\" loading=\"lazy\"></p>\n<p>源文件：<video controls preload=\"metadata\" src=\"01-风格/examples/full-animation.mp4\"></video><div class=\"srcfile\">源文件：full-animation.mp4</div></p>\n<p>人物行走逐帧连续变化，脚步与手臂摆动连贯。GIF 降帧后流畅感有所损失，看流畅度请以 MP4 为准。</p>\n<h4>示例格式选用理由</h4>\n<p>双格式：GIF 内嵌自动播放便于直观查看；MP4 存档保留 24fps 原始流畅度。判断全动画流畅感以 MP4 为准。</p>\n<h4>生成方式与模拟手段披露</h4>\n<ul>\n<li>生成方式：视频生成模型以人物模型图为参考生成行走片段，提示词含关键词 <code>full animation style, fluid continuous motion, every frame newly drawn, 24fps smooth hand-drawn animation, complete in-between frames</code>，并约束克制插画风、蓝白格子衫、眼镜、固定机位；再从原对照素材拆分出单概念画面，标签为单概念 <code>全动画感 24fps</code>。MP4 480×320、24fps、4 秒；GIF 360×240、10fps、3 秒循环、64 色，约 1.64MB。</li>\n<li>模拟手段披露：这是 AI 视频生成，不是逐张手绘的全动画；其帧由模型推断，只是观感流畅度接近全动画。</li>\n<li>废弃记录：首个生成片段后半段人物坐下，弃用后重新生成全程行走版；生成片段须全程检查动作是否跑偏。</li>\n</ul>\n<h3>与相近概念区别</h3>\n<ul>\n<li><a href=\"#limited-animation\" data-open=\"limited-animation\">有限动画</a>：省帧、姿势跳变；全动画逐帧连续。</li>\n<li>转描（Rotoscoping）：描真人实拍动作，流畅但带真人感。</li>\n<li>AI 视频生成：模型推断连续帧，观感接近全动画，但不是逐张绘制，细节不可控。</li>\n</ul>\n<h3>易混淆点</h3>\n<ol>\n<li><strong>流畅 ≠ 写实</strong>：插画风可以全动画流畅，写实风也可以有限动画跳帧。</li>\n<li><strong>视频模型流畅感 ≠ 手绘全动画</strong>：前者帧由模型推断、细节易漂移；后者逐张绘制、细节可控但成本高。</li>\n</ol>\n<h3>在本片对应位置</h3>\n<p>本片正式实现为有限动画加 MG 合成；视频模型生成的早期测试片段具全动画观感，但文字、时钟、身份细节漂移，故仅作辅助参考，未直接采用。</p>"}, {"slug": "limited-animation", "cat": "01-风格", "catName": "风格", "zh": "有限动画", "en": "Limited Animation", "status": "正式", "keywords": ["省帧", "关键姿势", "帧率", "跳帧", "limited"], "summary": "有意减少每秒新画面、靠关键姿势叙事的省帧动画方式。", "html": "<h3>名词解释</h3>\n<p>有限动画是有意减少每秒新画面数量、重复使用姿势与部件，靠关键姿势叙事的动画方式。它是一种省帧策略，可以是主动美学选择，也可以是制作局限的结果。</p>\n<h3>特点</h3>\n<ul>\n<li>帧率低，常见 6–12fps 换帧，姿势之间有跳变与停顿感。</li>\n<li>动作靠关键姿势交代，中间过程省略或极简。</li>\n<li>成本低、可批量生产，早期电视动画与部分日式动画常用。</li>\n<li>判断时看帧数低是否服务于叙事与风格统一：服务则为主动选择，否则是被动局限。</li>\n</ul>\n<h3>示例</h3>\n<p><img src=\"01-风格/examples/limited-animation.gif\" alt=\"有限动画示例\" loading=\"lazy\"></p>\n<p>源文件：<video controls preload=\"metadata\" src=\"01-风格/examples/limited-animation.mp4\"></video><div class=\"srcfile\">源文件：limited-animation.mp4</div></p>\n<p>人物行走以 6fps 换帧：姿势一帧一帧跳，中间没有补间。看脚步与手臂的停顿跳变。</p>\n<h4>示例格式选用理由</h4>\n<p>双格式：GIF 内嵌自动播放便于直观查看；MP4 存档保留原始帧时序。判断帧时序以 MP4 为准。</p>\n<h4>生成方式与模拟手段披露</h4>\n<ul>\n<li>生成方式：视频模型生成的连续行走片段抽帧至 6fps（每 4 帧取 1 帧定格），再从原对照素材拆分出单概念画面，标签为单概念 <code>有限动画 6fps</code>。MP4 480×320、24fps 容器、4 秒；GIF 360×240、10fps、3 秒循环、64 色，约 0.99MB。</li>\n<li>模拟手段披露：抽帧定格是模拟有限动画的姿势跳变，人物与场景本身为 AI 生成插画，非手绘帧库。</li>\n<li>废弃记录：曾用 <code>minterpolate</code> 插值加密有限动画帧冒充全动画，用户判定不合格——插值只是把帧抹匀，不构成全动画。模拟手段不得冒充概念本身。</li>\n</ul>\n<h3>与相近概念区别</h3>\n<ul>\n<li><a href=\"#full-animation\" data-open=\"full-animation\">全动画</a>：每秒 12–24 张新画面，动作连续；有限动画则省帧跳变。</li>\n<li>定格动画（Stop Motion）：实物逐帧拍摄的制作方式；有限动画是帧数策略，两者可叠加但不是一回事。</li>\n<li>剪纸/拼贴动画（Cutout）：平面部件拼贴移动，帧率可高可低。</li>\n<li>骨骼动画（Puppet/Rig）：部件绑骨骼由软件补间，流畅度取决于补间密度。</li>\n</ul>\n<h3>易混淆点</h3>\n<ol>\n<li><strong>有限 ≠ 定格</strong>：有限说省帧策略，定格说实物拍摄方式。</li>\n<li><strong>流畅 ≠ 写实</strong>：帧密度与造型渲染是独立维度，插画风也可以流畅，写实风也可以跳帧。</li>\n</ol>\n<h3>在本片对应位置</h3>\n<p>第一章 v35 人物即有限动画实现：行走 6fps 步态帧循环、书桌场姿势帧切换，中间无补间；这是 MG 合成保准确（文字/时钟/状态栏）的代价，并非主动风格设计。</p>"}]};
+let activeCat = "全部", query = "";
+const nav = document.getElementById("nav"), main = document.getElementById("main");
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function renderNav(){
+  const cats = ["全部", ...DATA.groups.map(g=>g.dir)];
+  nav.innerHTML = cats.map(c=>{
+    const g = DATA.groups.find(x=>x.dir===c);
+    const label = c==="全部" ? "全部" : g.name;
+    const n = c==="全部" ? DATA.entries.length : g.count;
+    return `<button data-cat="${c}" class="${activeCat===c?"on":""}">${label}<span class="n">${n}</span></button>`;
+  }).join("");
+  nav.querySelectorAll("button").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;render();});
+}
+function match(e){
+  if(activeCat!=="全部" && e.cat!==activeCat) return false;
+  if(!query) return true;
+  const hay = [e.zh,e.en,e.catName,e.summary,...e.keywords].join(" ").toLowerCase();
+  return query.toLowerCase().split(/\s+/).every(w=>hay.includes(w));
+}
+function card(e){
+  return `<article class="card" id="card-${e.slug}">
+    <div class="card-head" data-slug="${e.slug}">
+      <h3>${esc(e.zh)}</h3><span class="en">${esc(e.en)}</span>
+      <span class="badge">${esc(e.catName)} · ${esc(e.status)}</span>
+      <p class="summary">${esc(e.summary)}</p>
+      <div class="kw">${e.keywords.map(k=>`<span>${esc(k)}</span>`).join("")}</div>
+    </div>
+    <div class="detail">${e.html}</div>
+  </article>`;
+}
+function render(){
+  renderNav();
+  const list = DATA.entries.filter(match);
+  if(!list.length){ main.innerHTML = '<div class="empty">没有匹配的条目。</div>'; return; }
+  main.innerHTML = DATA.groups.map(g=>{
+    const items = list.filter(e=>e.cat===g.dir);
+    if(!items.length) return "";
+    return `<section class="group"><h2>${g.dir}</h2>${items.map(card).join("")}</section>`;
+  }).join("");
+  main.querySelectorAll(".card-head").forEach(h=>h.onclick=()=>{
+    document.getElementById("card-"+h.dataset.slug).classList.toggle("open");
+  });
+  main.querySelectorAll("[data-open]").forEach(a=>a.onclick=ev=>{
+    ev.preventDefault(); activeCat="全部"; query=""; document.getElementById("q").value="";
+    render();
+    const el=document.getElementById("card-"+a.dataset.open);
+    if(el){el.classList.add("open");el.scrollIntoView({behavior:"smooth"});}
+  });
+}
+document.getElementById("q").addEventListener("input",e=>{query=e.target.value.trim();render();});
+render();
+if(location.hash){
+  const el=document.getElementById("card-"+location.hash.slice(1));
+  if(el){el.classList.add("open");el.scrollIntoView();}
+}
+</script>
+</body>
+</html>
